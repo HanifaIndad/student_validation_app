@@ -1,0 +1,106 @@
+/* Restock modal */
+#restockModal {
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    background: transparent;
+}
+
+#restockBackdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+
+#restockModal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#restockModal:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.restock-open main,
+body.restock-open #sidebar {
+    filter: blur(8px);
+    transition: filter 0.2s ease;
+}
+
+body.restock-open #restockModal {
+    filter: none;
+}
+
+/* Inventory layout alignment */
+.cashier-inventory-page .inventory-toolbar-controls {
+    align-items: stretch;
+}
+
+.cashier-inventory-page .inventory-filter-group,
+.cashier-inventory-page .inventory-search-group {
+    min-height: 38px;
+}
+
+.cashier-inventory-page .inventory-search-input-wrap {
+    min-width: 220px;
+}
+
+.cashier-inventory-page .inventory-filter-group a,
+.cashier-inventory-page .inventory-search-group a,
+.cashier-inventory-page .inventory-search-group input {
+    line-height: 1.2;
+}
+
+.cashier-inventory-page table td:last-child button {
+    flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+    .cashier-inventory-page .inventory-toolbar-controls {
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.75rem;
+        row-gap: 0.5rem;
+    }
+
+    .cashier-inventory-page .inventory-filter-group {
+        flex-wrap: nowrap;
+    }
+
+    .cashier-inventory-page .inventory-filter-group > div {
+        flex-wrap: nowrap;
+    }
+
+    .cashier-inventory-page .inventory-search-group {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 639px) {
+    .cashier-inventory-page .inventory-toolbar-controls {
+        width: 100%;
+    }
+
+    .cashier-inventory-page .inventory-filter-group {
+        width: 100%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .cashier-inventory-page .inventory-filter-group > div,
+    .cashier-inventory-page .inventory-search-group {
+        width: 100%;
+    }
+
+    .cashier-inventory-page .inventory-search-input-wrap {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .cashier-inventory-page .inventory-search-group a {
+        white-space: nowrap;
+    }
+}

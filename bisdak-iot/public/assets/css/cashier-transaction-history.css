@@ -1,0 +1,66 @@
+/* Receipt modal and transaction history page helpers */
+#receiptModal {
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    background: transparent;
+}
+
+#receiptBackdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+
+/* Fallback for browsers/contexts where backdrop-filter is inconsistent */
+body.receipt-open main,
+body.receipt-open #sidebar {
+    filter: blur(8px);
+    transition: filter 0.2s ease;
+}
+
+body.receipt-open #receiptModal {
+    filter: none;
+}
+
+#receiptModal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#receiptModal:not(.hidden) {
+    opacity: 1;
+    visibility: visible;
+}
+
+#receiptBox {
+    transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1), opacity 0.25s ease;
+}
+
+#receiptModal.hidden #receiptBox {
+    transform: scale(0.92) translateY(12px);
+    opacity: 0;
+}
+
+#receiptModal:not(.hidden) #receiptBox {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+mark {
+    background: rgba(16, 185, 129, 0.2);
+    color: #065f46;
+    border-radius: 2px;
+    padding: 0 2px;
+}
+
+.page-btn-active {
+    background: #10b981 !important;
+    color: #fff !important;
+    border-color: #10b981 !important;
+}
+
+.tx-card + .tx-card {
+    border-top: 1px solid rgb(229 231 235);
+}
